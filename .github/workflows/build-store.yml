@@ -1,0 +1,45 @@
+name: Build and publish app store
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-store
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build v2 store dist
+        uses: IceWhaleTech/build-appstore-action@v1.1.2
+        with:
+          source: .
+          output: dist
+          base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
+          cache-file: .cache/build_appstore/image-size-cache.json
+          digest-cache-file: .cache/build_appstore/image-digest-cache.json
+          report-json: out/build-report.json
+          report-title: Minecraft Stats Store Build Report
+
+      - name: Disable Jekyll
+        run: touch dist/.nojekyll
+
+      - name: Publish dist to gh-pages
+        run: |
+          set -euo pipefail
+          cd dist
+          git init -q
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -q -m "Publish app store dist"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
