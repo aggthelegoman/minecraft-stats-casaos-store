@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-07T16:18:55Z",
+  "app_count": 1,
+  "base_url": "https://cdn.jsdelivr.net/gh/aggthelegoman/minecraft-stats-casaos-store@gh-pages",
+  "apps": [
+    {
+      "id": "com.github.aggthelegoman.minecraftstats",
+      "title": "Minecraft Stats",
+      "tagline": "Leaderboards and player pages for Minecraft server stats.",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "aggthelegoman",
+      "developer": "aggthelegoman",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.github.aggthelegoman.minecraftstats/assets/icon.png",
+      "thumbnail": "/apps/com.github.aggthelegoman.minecraftstats/assets/thumbnail.webp",
+      "compose_url": "/apps/com.github.aggthelegoman.minecraftstats/docker-compose.yml",
+      "meta_url": "/apps/com.github.aggthelegoman.minecraftstats/meta.json",
+      "content_hash": "96aefc48",
+      "version": "0.1.1"
+    }
+  ]
+}

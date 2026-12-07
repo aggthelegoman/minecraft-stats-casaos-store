@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "store_id": "aggthelegoman.minecraft-stats",
+  "name": "Minecraft Stats App Store",
+  "description": "A small third-party CasaOS/ZimaOS app store for the Minecraft Stats web app and related self-hosted tools.",
+  "maintainer": "aggthelegoman",
+  "url": "https://github.com/aggthelegoman/minecraft-stats-js"
+}

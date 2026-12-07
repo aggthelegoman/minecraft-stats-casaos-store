@@ -1,0 +1,67 @@
+name: minecraft-stats
+
+services:
+  minecraft-stats:
+    container_name: minecraft-stats
+    image: ghcr.io/aggthelegoman/minecraft-stats-js:0.1.1
+    restart: unless-stopped
+    depends_on:
+      minecraft-stats-db:
+        condition: service_healthy
+    ports:
+      - target: 3000
+        published: "8781"
+        protocol: tcp
+    environment:
+      PORT: "3000"
+      DB_HOST: minecraft-stats-db
+      DB_PORT: "3306"
+      DB_NAME: minecraft_stats
+      DB_USER: minecraft_user
+      DB_PASSWORD: change-this-database-password
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: change-this-admin-password
+      SESSION_SECRET: change-this-session-secret-to-a-long-random-string
+      SITE_TITLE: Minecraft Server Stats
+      FETCH_HEADS_ON_DEMAND: "1"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/skins
+        target: /app/player_skins
+    networks:
+      - minecraft-stats-net
+  minecraft-stats-db:
+    container_name: minecraft-stats-db
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: minecraft_stats
+      MARIADB_USER: minecraft_user
+      MARIADB_PASSWORD: change-this-database-password
+      MARIADB_ROOT_PASSWORD: change-this-root-password
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/db
+        target: /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - minecraft-stats-net
+
+networks:
+  minecraft-stats-net:
+
+x-casaos:
+  id: com.github.aggthelegoman.minecraftstats
+  main: minecraft-stats
+  icon: https://cdn.jsdelivr.net/gh/aggthelegoman/minecraft-stats-casaos-store@gh-pages/apps/com.github.aggthelegoman.minecraftstats/assets/icon.png
+  title:
+    en_US: Minecraft Stats
+  index: /
+  scheme: http
+  port_map: "8781"
+  version: "0.1.1"

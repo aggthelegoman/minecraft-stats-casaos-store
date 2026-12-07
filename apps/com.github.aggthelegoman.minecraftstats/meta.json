@@ -1,0 +1,35 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "aggthelegoman",
+  "category": "Others",
+  "description": "A fast, self-hosted web front end for a Minecraft server's statistics.\nShows leaderboards, per-player stat pages, play time, blocks, deaths,\nkills, crafted and picked-up items, and advancements. Supports both the\nlegacy stats format used by Minecraft 1.8 - 1.12 and the modern format\nused by 1.13 and newer.\n\nA MariaDB database is bundled. On first start the app creates its tables\nautomatically. Use the Python ingestion scripts from the project README\nto copy the server's world/stats and world/advancements folders into the\ndatabase.\n",
+  "developer": "aggthelegoman",
+  "thumbnail": "/apps/com.github.aggthelegoman.minecraftstats/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.github.aggthelegoman.minecraftstats/assets/thumbnail.webp"
+  ],
+  "tagline": "Leaderboards and player pages for Minecraft server stats.",
+  "tips": {
+    "before_install": "Change the default database password, root password, admin password and\nsession secret before first start. The bundled database only reads its\npasswords when its data folder is first created; changing them later\nrequires changing them inside MariaDB as well.\n"
+  },
+  "update_at": "2026-12-07",
+  "website": "https://github.com/aggthelegoman/minecraft-stats-js",
+  "repo": "https://github.com/aggthelegoman/minecraft-stats-js",
+  "support": "https://github.com/aggthelegoman/minecraft-stats-js/issues",
+  "docs": "https://github.com/aggthelegoman/minecraft-stats-js#readme",
+  "title": "Minecraft Stats",
+  "base_url": "https://cdn.jsdelivr.net/gh/aggthelegoman/minecraft-stats-casaos-store@gh-pages",
+  "id": "com.github.aggthelegoman.minecraftstats",
+  "version": "0.1.1",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 170852452,
+    "arm64": 168612943
+  }
+}
